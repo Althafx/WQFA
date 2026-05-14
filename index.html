@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>WQFA — Pause. Reflect. Heal.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cinzel:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@200;300;400;500&family=Noto+Naskh+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════
+       AMBIENT BACKGROUND PARTICLES
+  ══════════════════════════════════════════ -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- ══════════════════════════════════════════
+       PARALLAX DEEP LAYERS (behind everything)
+  ══════════════════════════════════════════ -->
+  <div class="parallax-layer layer-depth-1" aria-hidden="true">
+    <!-- Large faint Islamic 8-point star, far back -->
+    <svg class="parallax-star star-bg-1" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="100,8 115,55 162,40 128,75 162,100 115,115 128,162 100,128 72,162 85,115 38,100 72,75 38,40 85,55"
+               stroke="#C9A96E" stroke-width="0.4" fill="none" opacity="0.07"/>
+      <polygon points="100,20 113,57 152,45 125,78 152,100 113,121 125,155 100,122 75,155 87,121 48,100 75,78 48,45 87,57"
+               stroke="#C9A96E" stroke-width="0.3" fill="none" opacity="0.05"/>
+      <circle cx="100" cy="100" r="70" stroke="#C9A96E" stroke-width="0.3" opacity="0.04"/>
+      <circle cx="100" cy="100" r="48" stroke="#C9A96E" stroke-width="0.3" opacity="0.04"/>
+    </svg>
+    <!-- Mosque arch silhouette faint -->
+    <svg class="parallax-arch arch-left" viewBox="0 0 120 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M20 200 L20 100 Q20 30 60 20 Q100 30 100 100 L100 200" stroke="#C9A96E" stroke-width="0.5" fill="none" opacity="0.06"/>
+      <path d="M30 200 L30 105 Q30 45 60 35 Q90 45 90 105 L90 200" stroke="#C9A96E" stroke-width="0.3" fill="none" opacity="0.04"/>
+      <line x1="20" y1="200" x2="100" y2="200" stroke="#C9A96E" stroke-width="0.5" opacity="0.05"/>
+      <circle cx="60" cy="18" r="6" stroke="#C9A96E" stroke-width="0.4" fill="none" opacity="0.05"/>
+    </svg>
+    <svg class="parallax-arch arch-right" viewBox="0 0 120 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M20 200 L20 100 Q20 30 60 20 Q100 30 100 100 L100 200" stroke="#C9A96E" stroke-width="0.5" fill="none" opacity="0.06"/>
+      <path d="M30 200 L30 105 Q30 45 60 35 Q90 45 90 105 L90 200" stroke="#C9A96E" stroke-width="0.3" fill="none" opacity="0.04"/>
+      <circle cx="60" cy="18" r="6" stroke="#C9A96E" stroke-width="0.4" fill="none" opacity="0.05"/>
+    </svg>
+  </div>
+
+  <div class="parallax-layer layer-depth-2" aria-hidden="true">
+    <!-- Mid-depth geometric grid lines -->
+    <svg class="parallax-grid" viewBox="0 0 400 600" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="gridFade" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#C9A96E" stop-opacity="0"/>
+          <stop offset="30%" stop-color="#C9A96E" stop-opacity="0.06"/>
+          <stop offset="70%" stop-color="#C9A96E" stop-opacity="0.06"/>
+          <stop offset="100%" stop-color="#C9A96E" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <!-- Horizontal lines -->
+      <line x1="0" y1="150" x2="400" y2="150" stroke="url(#gridFade)" stroke-width="0.4"/>
+      <line x1="0" y1="300" x2="400" y2="300" stroke="url(#gridFade)" stroke-width="0.4"/>
+      <line x1="0" y1="450" x2="400" y2="450" stroke="url(#gridFade)" stroke-width="0.4"/>
+      <!-- Diagonal -->
+      <line x1="0" y1="0" x2="400" y2="600" stroke="#C9A96E" stroke-width="0.3" opacity="0.04"/>
+      <line x1="400" y1="0" x2="0" y2="600" stroke="#C9A96E" stroke-width="0.3" opacity="0.04"/>
+    </svg>
+    <!-- Floating small stars scattered -->
+    <div class="float-star fs-1"></div>
+    <div class="float-star fs-2"></div>
+    <div class="float-star fs-3"></div>
+    <div class="float-star fs-4"></div>
+    <div class="float-star fs-5"></div>
+  </div>
+
+  <div class="parallax-layer layer-depth-3" aria-hidden="true">
+    <!-- Calligraphy-style Arabic ornament right side -->
+    <svg class="parallax-calligraphy" viewBox="0 0 60 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M30 10 Q45 50 30 90 Q15 130 30 170 Q45 210 30 250 Q15 280 30 295" stroke="#C9A96E" stroke-width="0.6" fill="none" opacity="0.12"/>
+      <circle cx="30" cy="10" r="3" stroke="#C9A96E" stroke-width="0.5" fill="none" opacity="0.1"/>
+      <circle cx="30" cy="295" r="3" stroke="#C9A96E" stroke-width="0.5" fill="none" opacity="0.1"/>
+      <g opacity="0.09">
+        <circle cx="30" cy="90" r="8" stroke="#C9A96E" stroke-width="0.4" fill="none"/>
+        <circle cx="30" cy="90" r="5" stroke="#C9A96E" stroke-width="0.4" fill="none"/>
+        <circle cx="30" cy="170" r="8" stroke="#C9A96E" stroke-width="0.4" fill="none"/>
+        <circle cx="30" cy="170" r="5" stroke="#C9A96E" stroke-width="0.4" fill="none"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       STICKY MINI COUNTDOWN (appears after hero)
+  ══════════════════════════════════════════ -->
+  <div class="sticky-countdown" id="stickyCountdown" aria-hidden="true">
+    <span class="sticky-cd-label">Opens In</span>
+    <div class="sticky-cd-grid">
+      <span class="sticky-cd-num" id="scd-days">00</span>
+      <span class="sticky-cd-sep">:</span>
+      <span class="sticky-cd-num" id="scd-hours">00</span>
+      <span class="sticky-cd-sep">:</span>
+      <span class="sticky-cd-num" id="scd-mins">00</span>
+      <span class="sticky-cd-sep">:</span>
+      <span class="sticky-cd-num" id="scd-secs">00</span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       NAVIGATION
+  ══════════════════════════════════════════ -->
+  <header id="navbar">
+    <nav class="nav-container">
+      <div class="nav-logo">
+        <span class="logo-wqfa">WQFA</span>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#products" class="nav-link">Collection</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ══════════════════════════════════════════
+       HERO — COVERED REVEAL
+  ══════════════════════════════════════════ -->
+  <section id="home" class="hero-section">
+
+    <!-- Deep background: large faint arabesque circle -->
+    <div class="hero-bg-arabesque" aria-hidden="true">
+      <svg viewBox="0 0 380 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="arabRingFade" cx="50%" cy="50%" r="50%">
+            <stop offset="60%" stop-color="#C9A96E" stop-opacity="0.07"/>
+            <stop offset="100%" stop-color="#C9A96E" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <!-- Concentric rings -->
+        <circle cx="190" cy="190" r="180" stroke="#C9A96E" stroke-width="0.5" opacity="0.08"/>
+        <circle cx="190" cy="190" r="155" stroke="#C9A96E" stroke-width="0.3" opacity="0.06"/>
+        <circle cx="190" cy="190" r="130" stroke="#C9A96E" stroke-width="0.3" opacity="0.05"/>
+        <!-- 16-point star inscribed -->
+        <polygon points="190,10 200,85 260,60 220,120 285,130 230,165 270,220 210,205 210,275 190,215 170,275 170,205 110,220 150,165 95,130 160,120 120,60 180,85"
+                 stroke="#C9A96E" stroke-width="0.5" fill="none" opacity="0.07"/>
+        <!-- Inner 8-point -->
+        <polygon points="190,65 205,120 255,105 220,145 265,160 215,170 240,215 195,200 190,250 185,200 140,215 165,170 115,160 160,145 125,105 175,120"
+                 stroke="#C9A96E" stroke-width="0.4" fill="none" opacity="0.06"/>
+        <!-- Corner diamonds -->
+        <rect x="185" y="5" width="10" height="10" transform="rotate(45 190 10)" stroke="#C9A96E" stroke-width="0.5" fill="none" opacity="0.1"/>
+        <rect x="185" y="365" width="10" height="10" transform="rotate(45 190 370)" stroke="#C9A96E" stroke-width="0.5" fill="none" opacity="0.1"/>
+        <rect x="5" y="185" width="10" height="10" transform="rotate(45 10 190)" stroke="#C9A96E" stroke-width="0.5" fill="none" opacity="0.1"/>
+        <rect x="365" y="185" width="10" height="10" transform="rotate(45 370 190)" stroke="#C9A96E" stroke-width="0.5" fill="none" opacity="0.1"/>
+      </svg>
+    </div>
+
+    <!-- eyebrow ornament — BEHIND the text, above it -->
+    <div class="hero-eyebrow-wrap">
+      <!-- The ornament line sits behind as a pseudo-element via CSS -->
+      <div class="eyebrow-ornament-bg" aria-hidden="true">
+        <svg viewBox="0 0 300 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Faint fill behind text -->
+          <rect x="0" y="8" width="300" height="32" rx="4" fill="rgba(10,8,4,0.55)"/>
+          <!-- Decorative sweeping curves -->
+          <path d="M0 24 Q40 8 80 24 Q120 40 160 24 Q200 8 240 24 Q270 36 300 24"
+                stroke="#C9A96E" stroke-width="0.7" fill="none" opacity="0.35"/>
+          <path d="M0 24 Q40 40 80 24 Q120 8 160 24 Q200 40 240 24 Q270 12 300 24"
+                stroke="#C9A96E" stroke-width="0.4" fill="none" opacity="0.2"/>
+          <!-- Center diamond accent -->
+          <polygon points="150,14 156,24 150,34 144,24" stroke="#C9A96E" stroke-width="0.7" fill="none" opacity="0.5"/>
+          <circle cx="150" cy="24" r="2" fill="#C9A96E" opacity="0.5"/>
+          <!-- Side dots -->
+          <circle cx="40" cy="24" r="1.5" fill="#C9A96E" opacity="0.3"/>
+          <circle cx="260" cy="24" r="1.5" fill="#C9A96E" opacity="0.3"/>
+          <circle cx="90" cy="14" r="1" fill="#C9A96E" opacity="0.2"/>
+          <circle cx="210" cy="34" r="1" fill="#C9A96E" opacity="0.2"/>
+        </svg>
+      </div>
+      <p class="hero-eyebrow">Something Sacred Arrives</p>
+    </div>
+
+    <div class="hero-content">
+      <!-- THE DRAPED BOX — SVG illustration -->
+      <div class="reveal-stage" id="revealStage">
+        <div class="drape-wrapper">
+          <!-- TREASURE CHEST — with divine light -->
+          <svg class="drape-svg" viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg" id="drapeSvg">
+            <defs>
+              <!-- Divine light emanating from crack -->
+              <radialGradient id="divineLight" cx="50%" cy="50%" r="50%">
+                <stop offset="0%"   stop-color="#FFF8DC" stop-opacity="1"/>
+                <stop offset="15%"  stop-color="#F0D080" stop-opacity="0.95"/>
+                <stop offset="40%"  stop-color="#C9A96E" stop-opacity="0.6"/>
+                <stop offset="70%"  stop-color="#8B6914" stop-opacity="0.2"/>
+                <stop offset="100%" stop-color="#8B6914" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="crackGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%"  stop-color="#FFFBE0" stop-opacity="1"/>
+                <stop offset="50%" stop-color="#F0D080" stop-opacity="0.8"/>
+                <stop offset="100%" stop-color="#C9A96E" stop-opacity="0"/>
+              </radialGradient>
+              <!-- Chest body -->
+              <linearGradient id="chestFront" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%"   stop-color="#1e1a12"/>
+                <stop offset="100%" stop-color="#0a0907"/>
+              </linearGradient>
+              <linearGradient id="chestLid" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%"   stop-color="#252018"/>
+                <stop offset="100%" stop-color="#141009"/>
+              </linearGradient>
+              <linearGradient id="chestSide" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%"   stop-color="#181410"/>
+                <stop offset="100%" stop-color="#080705"/>
+              </linearGradient>
+              <linearGradient id="chestLidSide" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%"   stop-color="#1c1810"/>
+                <stop offset="100%" stop-color="#0a0907"/>
+              </linearGradient>
+              <!-- Gold gradient for trim -->
+              <linearGradient id="goldH" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%"   stop-color="#8B6914" stop-opacity="0.3"/>
+                <stop offset="20%"  stop-color="#C9A96E"/>
+                <stop offset="50%"  stop-color="#F0D080"/>
+                <stop offset="80%"  stop-color="#C9A96E"/>
+                <stop offset="100%" stop-color="#8B6914" stop-opacity="0.3"/>
+              </linearGradient>
+              <linearGradient id="goldV" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%"   stop-color="#F0D080"/>
+                <stop offset="100%" stop-color="#8B6914"/>
+              </linearGradient>
+              <!-- Filters -->
+              <filter id="chestShadow" x="-20%" y="-10%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="20" stdDeviation="25" flood-color="#000" flood-opacity="0.9"/>
+              </filter>
+              <filter id="glowFilter" x="-80%" y="-80%" width="260%" height="260%">
+                <feGaussianBlur stdDeviation="18" result="blur"/>
+                <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+              </filter>
+              <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="8" result="blur"/>
+                <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+              </filter>
+              <filter id="crackFilter" x="-200%" y="-200%" width="500%" height="500%">
+                <feGaussianBlur stdDeviation="3" result="blur"/>
+                <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+              </filter>
+            </defs>
+
+            <!-- ── AMBIENT LIGHT BEAM (from chest crack, spreading upward) ── -->
+            <ellipse cx="180" cy="172" rx="130" ry="80"
+                     fill="url(#divineLight)" opacity="0.22" filter="url(#glowFilter)" class="light-pulse"/>
+            <ellipse cx="180" cy="172" rx="60" ry="40"
+                     fill="url(#crackGlow)" opacity="0.35" filter="url(#softGlow)" class="light-pulse"/>
+            <!-- Central bright top fan -->
+            <g class="light-rays" opacity="0.15">
+              <line x1="180" y1="182" x2="180" y2="-15"  stroke="#FFFBE0" stroke-width="4.5"/>
+              <line x1="180" y1="182" x2="165" y2="-12"  stroke="#FFFBE0" stroke-width="4"/>
+              <line x1="180" y1="182" x2="195" y2="-12"  stroke="#FFFBE0" stroke-width="4"/>
+              <line x1="180" y1="182" x2="148" y2="-8"   stroke="#F0D080" stroke-width="3.2"/>
+              <line x1="180" y1="182" x2="212" y2="-8"   stroke="#F0D080" stroke-width="3.2"/>
+              <line x1="180" y1="182" x2="128" y2="-3"   stroke="#F0D080" stroke-width="2.5"/>
+              <line x1="180" y1="182" x2="232" y2="-3"   stroke="#F0D080" stroke-width="2.5"/>
+              <line x1="180" y1="182" x2="105" y2="5"    stroke="#C9A96E" stroke-width="2"/>
+              <line x1="180" y1="182" x2="255" y2="5"    stroke="#C9A96E" stroke-width="2"/>
+            </g>
+            <!-- Upper-left diagonal + upper-right diagonal fills -->
+            <g class="light-rays-side" opacity="0.11">
+              <line x1="180" y1="182" x2="78"  y2="15"   stroke="#C9A96E" stroke-width="1.8"/>
+              <line x1="180" y1="182" x2="52"  y2="38"   stroke="#C9A96E" stroke-width="1.6"/>
+              <line x1="180" y1="182" x2="28"  y2="65"   stroke="#C9A96E" stroke-width="1.4"/>
+              <line x1="180" y1="182" x2="8"   y2="100"  stroke="#8B6914" stroke-width="1.2"/>
+              <line x1="180" y1="182" x2="282" y2="15"   stroke="#C9A96E" stroke-width="1.8"/>
+              <line x1="180" y1="182" x2="308" y2="38"   stroke="#C9A96E" stroke-width="1.6"/>
+              <line x1="180" y1="182" x2="332" y2="65"   stroke="#C9A96E" stroke-width="1.4"/>
+              <line x1="180" y1="182" x2="352" y2="100"  stroke="#8B6914" stroke-width="1.2"/>
+              <line x1="180" y1="182" x2="-5"  y2="145"  stroke="#8B6914" stroke-width="0.9"/>
+              <line x1="180" y1="182" x2="365" y2="145"  stroke="#8B6914" stroke-width="0.9"/>
+            </g>
+
+            <!-- ── GROUND SHADOW ── -->
+            <ellipse cx="182" cy="286" rx="108" ry="9" fill="#000" opacity="0.7"/>
+
+            <!-- ══ CHEST BODY (bottom half) ══ -->
+            <rect x="72" y="182" width="216" height="90" rx="3" fill="url(#chestFront)" filter="url(#chestShadow)"/>
+            <polygon points="288,182 308,165 308,255 288,272" fill="url(#chestSide)"/>
+            <line x1="72" y1="272" x2="288" y2="272" stroke="url(#goldH)" stroke-width="1.2"/>
+
+            <!-- Arabesque band across chest body -->
+            <line x1="72"  y1="198" x2="288" y2="198" stroke="url(#goldH)" stroke-width="0.7"/>
+            <line x1="72"  y1="218" x2="288" y2="218" stroke="url(#goldH)" stroke-width="0.7"/>
+            <g opacity="0.55">
+              <path d="M80 208 Q88 203 96 208 Q104 213 112 208 Q120 203 128 208 Q136 213 144 208 Q152 203 160 208 Q168 213 176 208 Q184 203 192 208 Q200 213 208 208 Q216 203 224 208 Q232 213 240 208 Q248 203 256 208 Q264 213 272 208 Q280 203 288 208"
+                    stroke="#C9A96E" stroke-width="0.8" fill="none"/>
+              <path d="M80 208 Q88 213 96 208 Q104 203 112 208 Q120 213 128 208 Q136 203 144 208 Q152 213 160 208 Q168 203 176 208 Q184 213 192 208 Q200 203 208 208 Q216 213 224 208 Q232 203 240 208 Q248 213 256 208 Q264 203 272 208 Q280 213 288 208"
+                    stroke="#C9A96E" stroke-width="0.5" fill="none" opacity="0.5"/>
+            </g>
+
+            <!-- Vertical gold straps on chest body -->
+            <rect x="144" y="182" width="5" height="90" fill="none" stroke="url(#goldV)" stroke-width="0.8" opacity="0.4"/>
+            <rect x="211" y="182" width="5" height="90" fill="none" stroke="url(#goldV)" stroke-width="0.8" opacity="0.4"/>
+
+            <!-- Center lock / clasp -->
+            <rect x="170" y="218" width="20" height="16" rx="3" fill="#111" stroke="#C9A96E" stroke-width="0.8" opacity="0.8"/>
+            <rect x="175" y="222" width="10" height="8" rx="2" fill="#1a1a1a" stroke="#C9A96E" stroke-width="0.6" opacity="0.6"/>
+            <circle cx="180" cy="226" r="2.5" fill="none" stroke="#F0D080" stroke-width="0.8" opacity="0.7"/>
+
+            <!-- Gold corner hardware on body -->
+            <g fill="#C9A96E" opacity="0.55">
+              <polygon points="72,182 82,182 72,192"/>
+              <polygon points="288,182 278,182 288,192"/>
+              <polygon points="72,272 82,272 72,262"/>
+              <polygon points="288,272 278,272 288,262"/>
+            </g>
+            <g fill="#F0D080" opacity="0.5">
+              <circle cx="77" cy="187" r="1.5"/>
+              <circle cx="283" cy="187" r="1.5"/>
+              <circle cx="77" cy="267" r="1.5"/>
+              <circle cx="283" cy="267" r="1.5"/>
+            </g>
+
+            <!-- WQFA on chest front, embossed -->
+            <text x="180" y="260" text-anchor="middle" font-family="Cinzel, serif" font-size="8"
+                  fill="#C9A96E" opacity="0.35" letter-spacing="5">WQFA</text>
+
+            <!-- ══ LID (slightly open — the light gap) ══ -->
+            <polygon points="72,182 72,145 288,145 288,182" fill="url(#chestLid)"/>
+            <polygon points="288,145 308,128 308,165 288,182" fill="url(#chestLidSide)"/>
+            <polygon points="72,145 92,128 308,128 288,145" fill="#1a1508"/>
+
+            <!-- THE CRACK / GAP — glowing golden light seeping out -->
+            <line x1="72" y1="182" x2="288" y2="182"
+                  stroke="#FFFBE0" stroke-width="2.5" opacity="0.9" filter="url(#crackFilter)"/>
+            <line x1="130" y1="182" x2="230" y2="182"
+                  stroke="#FFFBE0" stroke-width="4" opacity="1" filter="url(#crackFilter)"/>
+            <line x1="100" y1="183" x2="260" y2="183"
+                  stroke="#F0D080" stroke-width="1.5" opacity="0.6"/>
+
+            <!-- Lid gold trim lines -->
+            <line x1="72"  y1="145" x2="288" y2="145" stroke="url(#goldH)" stroke-width="0.9"/>
+            <line x1="72"  y1="165" x2="288" y2="165" stroke="url(#goldH)" stroke-width="0.6" opacity="0.5"/>
+            <line x1="72"  y1="182" x2="288" y2="182" stroke="url(#goldH)" stroke-width="0.8"/>
+
+            <!-- Arabesque on lid front -->
+            <g opacity="0.4">
+              <path d="M85 160 Q93 155 101 160 Q109 165 117 160 Q125 155 133 160 Q141 165 149 160 Q157 155 165 160 Q173 165 181 160 Q189 155 197 160 Q205 165 213 160 Q221 155 229 160 Q237 165 245 160 Q253 155 261 160 Q269 165 277 160"
+                    stroke="#C9A96E" stroke-width="0.7" fill="none"/>
+            </g>
+
+            <!-- Lid hardware — hinge suggestion -->
+            <g fill="#C9A96E" opacity="0.5">
+              <polygon points="72,145 82,145 72,155"/>
+              <polygon points="288,145 278,145 288,155"/>
+            </g>
+            <g fill="#F0D080" opacity="0.45">
+              <circle cx="77" cy="150" r="1.5"/>
+              <circle cx="283" cy="150" r="1.5"/>
+            </g>
+
+            <!-- ══ LIGHT SPILL below chest ══ -->
+            <ellipse cx="180" cy="283" rx="70" ry="6"
+                     fill="#C9A96E" opacity="0.08" filter="url(#softGlow)"/>
+
+            <!-- Floating sparkles / motes in the light beam -->
+            <circle cx="155" cy="140" r="1.4" fill="#FFFBE0" opacity="0.7" class="sparkle s1"/>
+            <circle cx="205" cy="132" r="1.0" fill="#F0D080" opacity="0.65" class="sparkle s2"/>
+            <circle cx="180" cy="120" r="1.6" fill="#FFFBE0" opacity="0.8" class="sparkle s3"/>
+            <circle cx="140" cy="110" r="0.9" fill="#C9A96E" opacity="0.5" class="sparkle s4"/>
+            <circle cx="220" cy="108" r="0.9" fill="#C9A96E" opacity="0.5" class="sparkle s5"/>
+            <circle cx="165" cy="95"  r="0.7" fill="#F0D080" opacity="0.45" class="sparkle s6"/>
+            <circle cx="195" cy="88"  r="0.7" fill="#F0D080" opacity="0.45" class="sparkle s1"/>
+            <circle cx="180" cy="60"  r="1.2" fill="#FFFBE0" opacity="0.35" class="sparkle s2"/>
+            <circle cx="145" cy="75"  r="0.6" fill="#C9A96E" opacity="0.3"  class="sparkle s3"/>
+            <circle cx="215" cy="72"  r="0.6" fill="#C9A96E" opacity="0.3"  class="sparkle s4"/>
+          </svg>
+
+          <!-- Glow under chest -->
+          <div class="drape-glow"></div>
+        </div>
+      </div>
+
+      <!-- Hero text block -->
+      <div class="hero-text-block">
+        <h1 class="hero-headline">
+          <span class="headline-line-1">Something</span>
+          <span class="headline-line-2">Extraordinary</span>
+          <span class="headline-line-3">Is Coming</span>
+        </h1>
+        <div class="hero-divider">
+          <span class="divider-line"></span>
+          <span class="divider-diamond">✦</span>
+          <span class="divider-line"></span>
+        </div>
+        <p class="hero-tagline">Pause. Reflect. Heal.</p>
+      </div>
+
+      <!-- COUNTDOWN TIMER -->
+      <div class="countdown-wrapper">
+        <p class="countdown-label">The Opening Begins In</p>
+        <div class="countdown-grid">
+          <div class="countdown-unit">
+            <span class="countdown-num" id="cd-days">00</span>
+            <span class="countdown-sub">Days</span>
+          </div>
+          <span class="countdown-colon">:</span>
+          <div class="countdown-unit">
+            <span class="countdown-num" id="cd-hours">00</span>
+            <span class="countdown-sub">Hours</span>
+          </div>
+          <span class="countdown-colon">:</span>
+          <div class="countdown-unit">
+            <span class="countdown-num" id="cd-mins">00</span>
+            <span class="countdown-sub">Minutes</span>
+          </div>
+          <span class="countdown-colon">:</span>
+          <div class="countdown-unit">
+            <span class="countdown-num" id="cd-secs">00</span>
+            <span class="countdown-sub">Seconds</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notify CTA -->
+      <div class="notify-block">
+        <p class="notify-text">Be the first to know when the box opens</p>
+        <form class="notify-form" id="notifyForm">
+          <input type="email" class="notify-input" placeholder="Your email address" required />
+          <button type="submit" class="notify-btn">Notify Me</button>
+        </form>
+        <p class="notify-success" id="notifySuccess">✦ You're on the list. Expect something beautiful.</p>
+      </div>
+
+    </div>
+
+    <!-- floating arabic geometric ornament bottom -->
+    <div class="geo-ornament bottom-ornament">
+      <svg viewBox="0 0 320 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="0" y1="10" x2="130" y2="10" stroke="#C9A96E" stroke-width="0.5" opacity="0.3"/>
+        <path d="M 140 10 L 148 4 L 156 10 L 148 16 Z" fill="none" stroke="#C9A96E" stroke-width="0.6" opacity="0.5"/>
+        <circle cx="160" cy="10" r="1.5" fill="#C9A96E" opacity="0.6"/>
+        <path d="M 164 10 L 172 4 L 180 10 L 172 16 Z" fill="none" stroke="#C9A96E" stroke-width="0.6" opacity="0.5"/>
+        <line x1="190" y1="10" x2="320" y2="10" stroke="#C9A96E" stroke-width="0.5" opacity="0.3"/>
+      </svg>
+    </div>
+
+    <!-- Scroll hint -->
+    <div class="scroll-hint">
+      <span class="scroll-text">Discover More</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       ABOUT SECTION
+  ══════════════════════════════════════════ -->
+  <section id="about" class="about-section">
+
+    <div class="section-ornament">
+      <svg viewBox="0 0 300 60" fill="none" xmlns="http://www.w3.org/2000/svg" class="arabic-border-svg">
+        <defs>
+          <linearGradient id="borderFade" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%"   stop-color="#C9A96E" stop-opacity="0"/>
+            <stop offset="30%"  stop-color="#C9A96E" stop-opacity="0.8"/>
+            <stop offset="70%"  stop-color="#C9A96E" stop-opacity="0.8"/>
+            <stop offset="100%" stop-color="#C9A96E" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <g stroke="url(#borderFade)" stroke-width="0.6" fill="none">
+          <path d="M0 30 Q15 10 30 30 Q45 50 60 30 Q75 10 90 30 Q105 50 120 30 Q135 10 150 30 Q165 50 180 30 Q195 10 210 30 Q225 50 240 30 Q255 10 270 30 Q285 50 300 30"/>
+          <path d="M0 30 Q15 50 30 30 Q45 10 60 30 Q75 50 90 30 Q105 10 120 30 Q135 50 150 30 Q165 10 180 30 Q195 50 210 30 Q225 10 240 30 Q255 50 270 30 Q285 10 300 30"/>
+        </g>
+        <!-- Center Islamic star in ornament -->
+        <g transform="translate(145,20)" opacity="0.4">
+          <polygon points="5,0 6,3.5 10,2.5 7.5,5.5 10,8.5 6,7.5 5,11 4,7.5 0,8.5 2.5,5.5 0,2.5 4,3.5"
+                   stroke="#C9A96E" stroke-width="0.5" fill="none"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="about-container">
+      <div class="about-label">About Us</div>
+
+      <h2 class="about-headline">
+        <span class="about-wqfa-gold" id="wqfaLogo">WQFA
+          <!-- Butterfly perched on logo -->
+          <span class="butterfly" id="butterfly" aria-hidden="true">
+            <svg class="butterfly-svg" viewBox="0 0 48 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="bwL1" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#F0D080"/>
+                  <stop offset="55%" stop-color="#C9A96E"/>
+                  <stop offset="100%" stop-color="#8B6914"/>
+                </linearGradient>
+                <linearGradient id="bwL2" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#C9A96E"/>
+                  <stop offset="100%" stop-color="#6B4F10"/>
+                </linearGradient>
+                <linearGradient id="bwR1" x1="100%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#F0D080"/>
+                  <stop offset="55%" stop-color="#C9A96E"/>
+                  <stop offset="100%" stop-color="#8B6914"/>
+                </linearGradient>
+                <linearGradient id="bwR2" x1="100%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#C9A96E"/>
+                  <stop offset="100%" stop-color="#6B4F10"/>
+                </linearGradient>
+              </defs>
+
+              <!--
+                LAYER 1 — WINGS ONLY (animated).
+                Each wing group translates the body spine (24,19) to local 0,0
+                so CSS scaleX from transform-origin:0 0 folds each wing toward the body.
+                The outer scale(-1,1) flips the whole wing assembly so the butterfly faces left.
+              -->
+              <g transform="scale(-1,1) translate(-48,0)">
+                <!-- upper-left wing -->
+                <g class="wing-l-top" transform="translate(24,19)">
+                  <path d="M0 -1 Q-6 -13 -18 -14 Q-24 -11 -20 -3 Q-16 3 0 1Z" fill="url(#bwL1)" opacity="0.9"/>
+                </g>
+                <!-- lower-left wing -->
+                <g class="wing-l-bot" transform="translate(24,19)">
+                  <path d="M0 1 Q-14 3 -19 11 Q-16 16 -6 13 Q-1 9 0 3Z" fill="url(#bwL2)" opacity="0.78"/>
+                </g>
+                <!-- upper-right wing -->
+                <g class="wing-r-top" transform="translate(24,19)">
+                  <path d="M0 -1 Q6 -13 18 -14 Q24 -11 20 -3 Q16 3 0 1Z" fill="url(#bwR1)" opacity="0.9"/>
+                </g>
+                <!-- lower-right wing -->
+                <g class="wing-r-bot" transform="translate(24,19)">
+                  <path d="M0 1 Q14 3 19 11 Q16 16 6 13 Q1 9 0 3Z" fill="url(#bwR2)" opacity="0.78"/>
+                </g>
+              </g>
+
+            </svg>
+          </span>
+        </span>
+        <br/>
+
+        <p class="about-para">
+          WQFA is a <strong>luxury Islamic reflection brand</strong>. We believe the most profound words ever spoken deserve more than a fleeting glance at a screen, they deserve a home, a ritual, a <em>pause</em>.
+        </p>
+
+        <!-- Teaser — mystery preserved -->
+        <div class="about-teaser-block">
+          <div class="teaser-header">
+            <span class="teaser-icon">✦</span>
+            <span>Something Is Being Made For You</span>
+            <span class="teaser-icon">✦</span>
+          </div>
+          <p class="teaser-text">
+            We are putting the final touches on something that will quietly change how you move through your days. <em>Beautifully made. Intentionally sacred.</em>
+          </p>
+          <p class="teaser-hint">
+            Under wraps. Revealed soon.
+          </p>
+        </div>
+
+        <div class="about-pillars">
+          <div class="pillar">
+            <span class="pillar-icon">⬡</span>
+            <span class="pillar-label">Pause</span>
+          </div>
+          <div class="pillar-sep">·</div>
+          <div class="pillar">
+            <span class="pillar-icon">⬡</span>
+            <span class="pillar-label">Reflect</span>
+          </div>
+          <div class="pillar-sep">·</div>
+          <div class="pillar">
+            <span class="pillar-icon">⬡</span>
+            <span class="pillar-label">Heal</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-ornament flip">
+      <svg viewBox="0 0 300 60" fill="none" xmlns="http://www.w3.org/2000/svg" class="arabic-border-svg">
+        <g stroke="url(#borderFade)" stroke-width="0.6" fill="none">
+          <path d="M0 30 Q15 10 30 30 Q45 50 60 30 Q75 10 90 30 Q105 50 120 30 Q135 10 150 30 Q165 50 180 30 Q195 10 210 30 Q225 50 240 30 Q255 10 270 30 Q285 50 300 30"/>
+          <path d="M0 30 Q15 50 30 30 Q45 10 60 30 Q75 50 90 30 Q105 10 120 30 Q135 50 150 30 Q165 10 180 30 Q195 50 210 30 Q225 10 240 30 Q255 50 270 30 Q285 10 300 30"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       PRODUCTS TEASER SECTION
+  ══════════════════════════════════════════ -->
+  <section id="products" class="products-section">
+
+    <!-- Arabesque side flourishes -->
+    <div class="arabesque-side-left" aria-hidden="true">
+      <svg viewBox="0 0 40 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 0 Q35 40 20 80 Q5 120 20 160 Q35 200 20 240 Q5 270 20 300"
+              stroke="#C9A96E" stroke-width="0.5" fill="none" opacity="0.15"/>
+        <circle cx="20" cy="80" r="6" stroke="#C9A96E" stroke-width="0.4" fill="none" opacity="0.12"/>
+        <circle cx="20" cy="160" r="6" stroke="#C9A96E" stroke-width="0.4" fill="none" opacity="0.12"/>
+        <circle cx="20" cy="240" r="6" stroke="#C9A96E" stroke-width="0.4" fill="none" opacity="0.12"/>
+        <polygon points="20,72 24,80 20,88 16,80" stroke="#C9A96E" stroke-width="0.4" fill="none" opacity="0.1"/>
+        <polygon points="20,152 24,160 20,168 16,160" stroke="#C9A96E" stroke-width="0.4" fill="none" opacity="0.1"/>
+      </svg>
+    </div>
+    <div class="arabesque-side-right" aria-hidden="true">
+      <svg viewBox="0 0 40 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 0 Q5 40 20 80 Q35 120 20 160 Q5 200 20 240 Q35 270 20 300"
+              stroke="#C9A96E" stroke-width="0.5" fill="none" opacity="0.15"/>
+        <circle cx="20" cy="80" r="6" stroke="#C9A96E" stroke-width="0.4" fill="none" opacity="0.12"/>
+        <circle cx="20" cy="160" r="6" stroke="#C9A96E" stroke-width="0.4" fill="none" opacity="0.12"/>
+        <circle cx="20" cy="240" r="6" stroke="#C9A96E" stroke-width="0.4" fill="none" opacity="0.12"/>
+        <polygon points="20,72 24,80 20,88 16,80" stroke="#C9A96E" stroke-width="0.4" fill="none" opacity="0.1"/>
+        <polygon points="20,152 24,160 20,168 16,160" stroke="#C9A96E" stroke-width="0.4" fill="none" opacity="0.1"/>
+      </svg>
+    </div>
+
+    <div class="products-container">
+      <div class="section-label">Our Collection</div>
+      
+      <p class="section-sub">Something deeply intentional is being made. All of it sacred. None of it revealed. Yet.</p>
+
+      <div class="product-teasers">
+
+        <div class="teaser-card" data-delay="0">
+          <div class="teaser-card-inner">
+            <div class="teaser-card-icon"><!-- gift-box-svg --></div>
+            <span class="teaser-card-name">?</span>
+            <span class="teaser-card-tag">Coming Soon</span>
+          </div>
+        </div>
+
+        <div class="teaser-card" data-delay="150">
+          <div class="teaser-card-inner">
+            <div class="teaser-card-icon"><!-- gift-box-svg --></div>
+            <span class="teaser-card-name">?</span>
+            <span class="teaser-card-tag">Coming Soon</span>
+          </div>
+        </div>
+
+        <div class="teaser-card" data-delay="300">
+          <div class="teaser-card-inner">
+            <div class="teaser-card-icon"><!-- gift-box-svg --></div>
+            <span class="teaser-card-name">?</span>
+            <span class="teaser-card-tag">Coming Soon</span>
+          </div>
+        </div>
+
+        <div class="teaser-card" data-delay="450">
+          <div class="teaser-card-inner">
+            <div class="teaser-card-icon"><!-- gift-box-svg --></div>
+            <span class="teaser-card-name">?</span>
+            <span class="teaser-card-tag">Coming Soon</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="collection-cta">
+        <a href="#home" class="btn-gold">Join the Waitlist</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       VERSE INTERLUDE
+  ══════════════════════════════════════════ -->
+  <section class="verse-section">
+    <div class="verse-bg-pattern"></div>
+
+    <!-- Islamic geometric tile background decoration -->
+    <div class="verse-geo-bg" aria-hidden="true">
+      <svg viewBox="0 0 300 160" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <!-- Tiled 8-point stars -->
+        <g opacity="0.08" stroke="#C9A96E" stroke-width="0.5" fill="none">
+          <polygon points="40,20 44,32 56,28 48,38 56,48 44,44 40,56 36,44 24,48 32,38 24,28 36,32" transform="translate(-10,-10)"/>
+          <polygon points="40,20 44,32 56,28 48,38 56,48 44,44 40,56 36,44 24,48 32,38 24,28 36,32" transform="translate(70,-10)"/>
+          <polygon points="40,20 44,32 56,28 48,38 56,48 44,44 40,56 36,44 24,48 32,38 24,28 36,32" transform="translate(150,-10)"/>
+          <polygon points="40,20 44,32 56,28 48,38 56,48 44,44 40,56 36,44 24,48 32,38 24,28 36,32" transform="translate(230,-10)"/>
+          <polygon points="40,20 44,32 56,28 48,38 56,48 44,44 40,56 36,44 24,48 32,38 24,28 36,32" transform="translate(-10,70)"/>
+          <polygon points="40,20 44,32 56,28 48,38 56,48 44,44 40,56 36,44 24,48 32,38 24,28 36,32" transform="translate(230,70)"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="verse-container">
+      <div class="verse-ornament-top">
+        <span class="divider-line"></span>
+        <!-- Arabic 8-point star ornament center -->
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="12,1 14,8 21,6 17,12 21,18 14,16 12,23 10,16 3,18 7,12 3,6 10,8"
+                   stroke="#C9A96E" stroke-width="0.8" fill="none" opacity="0.8"/>
+          <circle cx="12" cy="12" r="2.5" fill="#C9A96E" opacity="0.5"/>
+        </svg>
+        <span class="divider-line"></span>
+      </div>
+      <p class="verse-arabic">أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ</p>
+      <p class="verse-translation">Verily, in the remembrance of Allah do hearts find rest.</p>
+      <p class="verse-ref">Quran 13:28 — Ar-Ra'd</p>
+      <div class="verse-ornament-bottom">
+        <span class="divider-line"></span>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="12,1 14,8 21,6 17,12 21,18 14,16 12,23 10,16 3,18 7,12 3,6 10,8"
+                   stroke="#C9A96E" stroke-width="0.8" fill="none" opacity="0.8"/>
+          <circle cx="12" cy="12" r="2.5" fill="#C9A96E" opacity="0.5"/>
+        </svg>
+        <span class="divider-line"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       CONTACT SECTION
+  ══════════════════════════════════════════ -->
+  <section id="contact" class="contact-section">
+
+    <!-- Arabesque top border for contact section -->
+    <div class="contact-arabesque-top" aria-hidden="true">
+      <svg viewBox="0 0 420 30" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="contactBorderFade" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#C9A96E" stop-opacity="0"/>
+            <stop offset="25%" stop-color="#C9A96E" stop-opacity="0.4"/>
+            <stop offset="50%" stop-color="#C9A96E" stop-opacity="0.6"/>
+            <stop offset="75%" stop-color="#C9A96E" stop-opacity="0.4"/>
+            <stop offset="100%" stop-color="#C9A96E" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 15 Q35 5 70 15 Q105 25 140 15 Q175 5 210 15 Q245 25 280 15 Q315 5 350 15 Q385 25 420 15"
+              stroke="url(#contactBorderFade)" stroke-width="0.7" fill="none"/>
+        <path d="M0 15 Q35 25 70 15 Q105 5 140 15 Q175 25 210 15 Q245 5 280 15 Q315 25 350 15 Q385 5 420 15"
+              stroke="url(#contactBorderFade)" stroke-width="0.4" fill="none" opacity="0.5"/>
+        <!-- Center lotus/star accent -->
+        <g transform="translate(204,9)" opacity="0.6">
+          <polygon points="6,0 7,4 11,3 8.5,6.5 11,10 7,9 6,13 5,9 1,10 3.5,6.5 1,3 5,4"
+                   stroke="#C9A96E" stroke-width="0.5" fill="none"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="contact-container">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-headline">We'd Love To<br/><span class="headline-gold">Hear From You</span></h2>
+      <p class="section-sub">For wholesale inquiries, collaborations, or simply to say salaam our doors are open.</p>
+
+      <form class="contact-form" id="contactForm">
+        <div class="form-group">
+          <input type="text" class="form-input" id="cf-name" placeholder=" " required />
+          <label class="form-label" for="cf-name">Your Name</label>
+        </div>
+        <div class="form-group">
+          <input type="email" class="form-input" id="cf-email" placeholder=" " required />
+          <label class="form-label" for="cf-email">Email Address</label>
+        </div>
+        <div class="form-group">
+          <textarea class="form-input form-textarea" id="cf-msg" placeholder=" " rows="4" required></textarea>
+          <label class="form-label" for="cf-msg">Your Message</label>
+        </div>
+        <button type="submit" class="btn-gold btn-full">Send Message</button>
+        <p class="contact-success" id="contactSuccess">✦ Message received. We'll be in touch soon.</p>
+      </form>
+
+      <div class="contact-socials">
+        <p class="socials-label">Follow Our Journey</p>
+        <div class="socials-row">
+          <a href="#" class="social-link" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <circle cx="12" cy="12" r="5"/>
+              <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/>
+            </svg>
+          </a>
+          <a href="#" class="social-link" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
+            </svg>
+          </a>
+          <a href="#" class="social-link" aria-label="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="M2 7 L12 13 L22 7"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="footer-border-top">
+      <svg viewBox="0 0 400 20" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="footerBorder" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%"   stop-color="#C9A96E" stop-opacity="0"/>
+            <stop offset="20%"  stop-color="#C9A96E" stop-opacity="0.6"/>
+            <stop offset="50%"  stop-color="#F0D080" stop-opacity="0.9"/>
+            <stop offset="80%"  stop-color="#C9A96E" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#C9A96E" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 10 Q50 2 100 10 Q150 18 200 10 Q250 2 300 10 Q350 18 400 10"
+              stroke="url(#footerBorder)" stroke-width="1" fill="none"/>
+      </svg>
+    </div>
+
+    <!-- Footer Islamic star watermark -->
+    <div class="footer-star-watermark" aria-hidden="true">
+      <svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="80,5 87,32 112,22 98,46 122,56 96,62 106,88 82,75 80,102 78,75 54,88 64,62 38,56 62,46 48,22 73,32"
+                 stroke="#C9A96E" stroke-width="0.6" fill="none" opacity="0.06"/>
+        <polygon points="80,18 86,38 106,31 94,50 112,58 92,63 100,83 80,71 60,83 68,63 48,58 66,50 54,31 74,38"
+                 stroke="#C9A96E" stroke-width="0.5" fill="none" opacity="0.05"/>
+        <circle cx="80" cy="80" r="36" stroke="#C9A96E" stroke-width="0.4" opacity="0.04"/>
+      </svg>
+    </div>
+
+    <div class="footer-container">
+      <div class="footer-brand">
+        <span class="footer-logo-wqfa">WQFA</span>
+        <span class="footer-logo-arabic">وقفة</span>
+        <p class="footer-tagline">Pause. Reflect. Heal.</p>
+      </div>
+
+      <nav class="footer-nav">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#products">Collection</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="footer-verse">
+        <p class="footer-verse-ar">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
+        <p class="footer-verse-en">In the name of Allah, the Most Gracious, the Most Merciful</p>
+      </div>
+
+      <p class="footer-copy">© 2025 WQFA. Crafted with intention. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
